@@ -2,6 +2,10 @@
 
 > Новые записи добавляются СВЕРХУ. Формат: `## дата время — [агент] заголовок`.
 
+## 2026-12-24 20:58 — [codex] CODEVERA — шесть страниц услуг и региональное SEO
+
+Добавлены /services/razrabotka-po, crm, avtomatizaciya, ai, ai-agenty и integracii. Обновлены формы, перелинковка и sitemap. Проверены 44 страницы, IndexNow 200, Google Sitemap 44. Статика и резервная копия до выпуска в /root/codevera-deploys/directions-241226. При пересборке сохранить версию этого выпуска.
+
 ## 2026-12-24 20:50 — [codex] CODEVERA — SEO и переобход
 
 Уточнены description и og:description главной, услуг, контактов и страницы студии. Проверено 38 URL, IndexNow Яндекса 200, Google Sitemap 38, в приоритетной очереди 11 URL до лимита. Резервная копия в /root/codevera-deploys/portfolio-241226/seo.
