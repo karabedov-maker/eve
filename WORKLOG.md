@@ -2,6 +2,15 @@
 
 > Новые записи добавляются СВЕРХУ. Формат: `## дата время — [агент] заголовок`.
 
+## 2026-12-30 15:40 — [eva] Дожим по «да» ×5 (после замены faster-whisper → TinyASR)
+
+· eva-chat: пилот MiniMax снят — `EVA_ASR_PILOT` закомментирован в .env (код `_asr_minimax`/`_asr_pilot` оставлен, включается флагом), рестарт 15:20:32, health 200, тесты 95/95 (падавший `test_default_off_in_tests` был следствием флага).
+· `av` удалён из venv companion-bot / daria-bot / eva-chat (Required-by пуст, в коде не импортируется), `pip check` чистый.
+· Алиса: резерв ASR — локальный TinyASR при ошибке облака (`asr.py`: `_transcribe_cloud` + `transcribe_local` через asyncio-субпроцесс `tinyasr-ru <файл> --lang ru --json`; «нет речи» от облака резервом не подменяется; `TINYASR_BIN`/`TINYASR_TIMEOUT`). tests/test_asr 14 → 22; полный набор 49, FAIL 3 — как до правки (чужие незакоммиченные правки в прод-каталоге Алисы: crm.py, crm_chat_history.py, llm.py, order_guard.py, untracked dialog_review.py — не коммитил, не трогал; на HEAD — 1 известный). akvatoria-smoke до/после rc=0; рестарт 15:26:56, NRestarts=0. Коммит 84585f4 (только asr.py + tests/test_asr.py), push.
+· `/usr/bin/python3` «777» — режим симлинка, реальный python3.12 = 755: правки не потребовалось.
+· vps-infra: синк по README (`rsync /root/.hermes/scripts/ scripts/`), 54 файла (радио-конвейер, кино-промпты, asr_eval, stt_dual, backup-prompts и др.), скан секретов чист; коммиты e5a8ad1 (tinyasr-ru) + bdd605e, push (порт 22 молчал — ушло через ssh.github.com:443).
+
+
 ## 2026-12-30 15:02 — [eva] СДЕЛАНО: faster-whisper → TinyASR во всех ботах и радио-конвейере (приказ Андрея 29.12: «пилот на 24 часа, потом заменяй везде где нужно; ненужные сервисы убирай»)
 
 · сделано: облако остаётся первичным, локальный резерв — `/usr/local/bin/tinyasr-ru <файл> --json` (среда `/opt/tinyasr`, офлайн, 34 МБ): радио `qc_stt.py` (единственный резерв, пилотный код убран), шлюз `stt_dual.py` (после обоих облаков + team-alert «облака не ответили»), Дарья `agents/transcriber.py` (d951490), Арина `stt.py`+config/main/handlers/voice (19acb70; `STT_MODEL` убрана), eva-chat `app.py _asr_local` (не git; бэкап `app.py.bak-2026-12-30-tinyasr`), Кира `bot/asr.py`+config/requirements/install-bot.sh (618193f, прод — `update.sh --no-run` 14:49, `models/` больше не используется). Все 3 репо запушены.
